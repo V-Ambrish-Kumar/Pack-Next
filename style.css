@@ -26,6 +26,7 @@ html {
 body {
   margin: 0;
   font-family: "Courier New", Courier, monospace;
+  font-size: 30;
   line-height: 1.6;
   color: var(--ink);
   background-color: var(--desk);
