@@ -26,7 +26,6 @@ html {
 body {
   margin: 0;
   font-family: "Courier New", Courier, monospace;
-  font-size: 30;
   line-height: 1.6;
   color: var(--ink);
   background-color: var(--desk);
@@ -154,10 +153,12 @@ address,
   font-weight: 700;
 }
 
-/* Copy */
 p {
-  margin: 0 0 1rem;
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  margin: 0 0 1.15rem;
+  font-size: clamp(1.0625rem, 2.2vw, 1.2rem);
+  line-height: 1.72;
+  color: #1f140c;
+  overflow-wrap: anywhere;
 }
 
 p:last-child {
@@ -293,8 +294,17 @@ iframe {
 @media (max-width: 600px) {
   body > header,
   body > div {
-    width: calc(100% - 1rem);
+    width: calc(100% - 0.85rem);
     margin-top: 1.15rem;
+    padding: 1.15rem 1rem;
+  }
+
+  p {
+    font-size: 1.125rem; /* 18px minimum on phones */
+    line-height: 1.75;
+    background: rgba(255, 246, 228, 0.42);
+    padding: 0.75rem 0.85rem;
+    border-radius: 3px;
   }
 
   .boxPrice,
