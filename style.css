@@ -1,0 +1,305 @@
+:root {
+  --desk: #d8ccb8;
+  --kraft: #c89d6c;
+  --kraft-light: #d7b285;
+  --kraft-dark: #a67847;
+  --corrugated: #8f6234;
+  --tape: rgba(235, 214, 156, 0.72);
+  --ink: #2b1d12;
+  --ink-soft: #5c432e;
+  --stamp: #8a2c23;
+  --green-ink: #274e32;
+  --radius: 4px;
+  --max-w: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--desk);
+  background-image:
+    radial-gradient(rgba(43, 29, 18, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(43, 29, 18, 0.08));
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* Shared cardboard panel look */
+body > header,
+body > div {
+  position: relative;
+  width: min(100% - 2rem, var(--max-w));
+  margin: 1.5rem auto 0;
+  padding: clamp(1.25rem, 3.2vw, 2.25rem);
+  border-radius: var(--radius);
+  background-color: var(--kraft);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 245, 225, 0.09) 0px,
+      rgba(255, 245, 225, 0.09) 3px,
+      rgba(66, 38, 14, 0.07) 3px,
+      rgba(66, 38, 14, 0.07) 6px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(43, 29, 18, 0.035) 0px,
+      rgba(43, 29, 18, 0.035) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  border: 1px solid var(--kraft-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 222, 0.45),
+    inset 0 -3px 0 var(--corrugated),
+    0 6px 0 var(--kraft-dark),
+    0 14px 24px rgba(43, 29, 18, 0.24);
+}
+
+body > div:last-of-type {
+  margin-bottom: 2.5rem;
+}
+
+/* Packing tape strips on corners */
+body > header::before,
+body > div::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: clamp(1rem, 4vw, 2.5rem);
+  width: 84px;
+  height: 22px;
+  background: var(--tape);
+  transform: rotate(-4deg);
+  border-left: 1px dashed rgba(92, 67, 46, 0.25);
+  border-right: 1px dashed rgba(92, 67, 46, 0.25);
+  box-shadow: 0 2px 4px rgba(43, 29, 18, 0.14);
+  pointer-events: none;
+}
+
+body > div::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: clamp(1rem, 4vw, 2.5rem);
+  width: 72px;
+  height: 22px;
+  background: var(--tape);
+  transform: rotate(5deg);
+  border-left: 1px dashed rgba(92, 67, 46, 0.25);
+  border-right: 1px dashed rgba(92, 67, 46, 0.25);
+  box-shadow: 0 2px 4px rgba(43, 29, 18, 0.14);
+  pointer-events: none;
+}
+
+/* Header */
+header {
+  display: grid;
+  gap: 1.25rem;
+  background-color: var(--kraft-light);
+}
+
+.title h1 {
+  margin: 0;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.75rem, 4.5vw, 2.85rem);
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: var(--ink);
+  text-shadow: 1px 1px 0 rgba(255, 244, 222, 0.55);
+}
+
+.subtitle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--corrugated);
+}
+
+.address,
+.GSTN {
+  padding: 0.8rem 1rem;
+  background: rgba(255, 246, 228, 0.35);
+  border: 1.5px dashed var(--corrugated);
+  border-radius: var(--radius);
+}
+
+.subtitle h6 {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stamp);
+}
+
+address,
+.GSTN p {
+  margin: 0;
+  font-style: normal;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* Copy */
+p {
+  margin: 0 0 1rem;
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+b {
+  padding: 0.05rem 0.35rem;
+  border: 1.5px solid var(--stamp);
+  color: var(--stamp);
+  transform: rotate(-1deg);
+  display: inline-block;
+}
+
+/* Price Calculator */
+h5 {
+  margin: 0 0 1rem;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 2px solid var(--corrugated);
+  padding-bottom: 0.35rem;
+}
+
+#priceCalc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+#priceCalc > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #ead5b5;
+  border: 2px solid var(--corrugated);
+  border-radius: var(--radius);
+  box-shadow: inset 0 2px 4px rgba(43, 29, 18, 0.22);
+}
+
+input[type="number"]:focus {
+  outline: none;
+  background: #f5e6cf;
+  border-color: var(--stamp);
+}
+
+input[type="submit"] {
+  width: 100%;
+  padding: 0.78rem 1.1rem;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff4df;
+  background: var(--stamp);
+  border: 2px solid #5d1b15;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 0 #5d1b15;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+input[type="submit"]:hover {
+  background: #9f352b;
+}
+
+input[type="submit"]:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #5d1b15;
+}
+
+/* Stamped price tags */
+.boxPrice,
+.totalPrice {
+  display: inline-block;
+  margin-top: 1.1rem;
+  margin-right: 0.75rem;
+  padding: 0.55rem 0.95rem;
+  background: #f4e3c6;
+  border: 2px solid var(--green-ink);
+  border-radius: var(--radius);
+  box-shadow: 2px 3px 0 rgba(43, 29, 18, 0.22);
+  font-weight: 700;
+  color: var(--green-ink);
+}
+
+.boxPrice:empty,
+.totalPrice:empty {
+  display: none;
+}
+
+.boxPrice::before {
+  content: "PER BOX: ₹";
+  color: var(--ink-soft);
+}
+
+.totalPrice::before {
+  content: "TOTAL: ₹";
+  color: var(--ink-soft);
+}
+
+/* Cutout map frame */
+iframe {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 48vw, 450px);
+  border: 6px solid var(--kraft-dark);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 2px rgba(255, 244, 222, 0.35);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  body > header,
+  body > div {
+    width: calc(100% - 1rem);
+    margin-top: 1.15rem;
+  }
+
+  .boxPrice,
+  .totalPrice {
+    display: block;
+    margin-right: 0;
+    text-align: center;
+  }
+}
