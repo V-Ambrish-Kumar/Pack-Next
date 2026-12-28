@@ -63,56 +63,8 @@
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3877.462789278507!2d79.48379517603634!3d13.629589200108942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d493ed8690319%3A0x83aee1b735c56b8e!2zUEFDSyBORVhUIEVDTyBGUklFTkRMWfCfk6bwn5Om!5e0!3m2!1sen!2sin!4v1798387648721!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
         <script>
-            function playCardboardTap() {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-        
-                const ctx = new AudioCtx();
-                const now = ctx.currentTime;
-        
-                // 1. Hollow body thump (low-mid pitch drop)
-                const osc = ctx.createOscillator();
-                const oscGain = ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(190, now);
-                osc.frequency.exponentialRampToValueAtTime(65, now + 0.08);
-        
-                oscGain.gain.setValueAtTime(0.65, now);
-                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-        
-                osc.connect(oscGain);
-                oscGain.connect(ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.12);
-        
-                // 2. Dry paper slap (bandpass-filtered noise burst)
-                const bufferSize = ctx.sampleRate * 0.05;
-                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                const data = noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = Math.random() * 2 - 1;
-                }
-        
-                const noise = ctx.createBufferSource();
-                noise.buffer = noiseBuffer;
-        
-                const filter = ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(650, now);
-                filter.Q.setValueAtTime(1.8, now);
-        
-                const noiseGain = ctx.createGain();
-                noiseGain.gain.setValueAtTime(0.35, now);
-                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-        
-                noise.connect(filter);
-                filter.connect(noiseGain);
-                noiseGain.connect(ctx.destination);
-                noise.start(now);
-            }
-            function priceCalculator(e) {
+            function priceCalculator() {
                 event.preventDefault();
-                playCardboardTap();
                 const form = document.getElementById('priceCalc');
                 const box = document.getElementById('boxPrice');
                 const total = document.getElementById('totalPrice');
